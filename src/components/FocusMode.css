@@ -1,0 +1,272 @@
+/* ── Focus Overlay ──────────────────────────────────── */
+.focus-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 10, 0.97);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  animation: focusEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.focus-overlay.focus-done {
+  animation: donePulse 0.5s ease forwards;
+}
+
+@keyframes focusEnter {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(30px);
+    transform: scale(1);
+  }
+}
+
+@keyframes donePulse {
+  0% { background: rgba(5, 5, 10, 0.97); }
+  50% { background: rgba(20, 15, 50, 0.97); }
+  100% { background: rgba(5, 5, 10, 0.97); }
+}
+
+/* ── Ambient glow ──────────────────────────────────── */
+.focus-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: glowBreath 4s ease-in-out infinite;
+}
+
+@keyframes glowBreath {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* ── Exit button ──────────────────────────────────── */
+.focus-exit-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(226, 226, 240, 0.4);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.focus-exit-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(226, 226, 240, 0.8);
+}
+
+/* ── Main content ──────────────────────────────────── */
+.focus-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Label ──────────────────────────────────────────── */
+.focus-label {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.85;
+  animation: fadeInDown 0.5s ease 0.2s both;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 0.85; transform: translateY(0); }
+}
+
+/* ── Ring ───────────────────────────────────────────── */
+.focus-ring-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInUp 0.5s ease 0.1s both;
+}
+
+.focus-ring-wrapper.ring-urgent {
+  animation: shake 0.5s ease-in-out, fadeInUp 0.5s ease 0.1s both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.focus-ring {
+  filter: drop-shadow(0 0 20px rgba(108, 99, 255, 0.3));
+}
+
+.focus-time-inner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.focus-countdown {
+  font-size: 60px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.focus-countdown.time-urgent {
+  color: #ff6b6b;
+  animation: urgentPulse 1s ease-in-out infinite;
+}
+
+@keyframes urgentPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.focus-progress-label {
+  font-size: 13px;
+  color: rgba(226, 226, 240, 0.35);
+  letter-spacing: 0.5px;
+}
+
+.focus-done-check {
+  font-size: 72px;
+  color: #00c9a7;
+  animation: checkBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes checkBounce {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ── Status ─────────────────────────────────────────── */
+.focus-status {
+  font-size: 16px;
+  color: rgba(226, 226, 240, 0.45);
+  letter-spacing: 0.3px;
+  animation: fadeInUp 0.5s ease 0.3s both;
+}
+
+/* ── Controls ───────────────────────────────────────── */
+.focus-controls {
+  animation: fadeInUp 0.5s ease 0.4s both;
+}
+
+.focus-pause-btn {
+  padding: 13px 32px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(226, 226, 240, 0.8);
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.focus-pause-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.focus-continue-btn {
+  padding: 18px 40px;
+  background: linear-gradient(135deg, var(--gf), var(--gt));
+  border: none;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+  box-shadow: 0 8px 32px rgba(108, 99, 255, 0.5);
+  animation: continuePulse 2s ease-in-out infinite;
+}
+.focus-continue-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 14px 44px rgba(108, 99, 255, 0.75);
+  animation: none;
+}
+
+@keyframes continuePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 32px rgba(108, 99, 255, 0.45); }
+  50% { transform: scale(1.03); box-shadow: 0 12px 44px rgba(108, 99, 255, 0.75); }
+}
+
+/* ── Segment bars ───────────────────────────────────── */
+.focus-segments {
+  display: flex;
+  gap: 6px;
+  animation: fadeInUp 0.5s ease 0.5s both;
+}
+
+.segment-bar {
+  width: 48px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.segment-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s linear;
+}
+
+.focus-segments-label {
+  font-size: 12px;
+  color: rgba(226, 226, 240, 0.25);
+  letter-spacing: 0.5px;
+  margin-top: -16px;
+  animation: fadeInUp 0.5s ease 0.5s both;
+}
+
+/* ── Decorative lock icon ───────────────────────────── */
+.focus-lock-deco {
+  position: fixed;
+  bottom: -30px;
+  right: 40px;
+  font-size: 180px;
+  opacity: 0.03;
+  pointer-events: none;
+  user-select: none;
+  filter: blur(2px);
+}
+
+@media (max-width: 480px) {
+  .focus-countdown { font-size: 48px; }
+  .focus-ring { width: 230px; height: 230px; }
+}

@@ -1,0 +1,279 @@
+/* ── Setup Page ─────────────────────────────────────── */
+.setup-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.setup-header {
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+.setup-logo {
+  font-size: 48px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 20px rgba(108, 99, 255, 0.6));
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(108, 99, 255, 0.5)); }
+  50% { filter: drop-shadow(0 0 35px rgba(168, 85, 247, 0.8)); }
+}
+
+.setup-title {
+  font-size: 48px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.setup-title span {
+  background: linear-gradient(135deg, #6c63ff, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.setup-subtitle {
+  font-size: 17px;
+  color: rgba(226, 226, 240, 0.5);
+  margin-bottom: 16px;
+}
+
+.today-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 165, 0, 0.12);
+  border: 1px solid rgba(255, 165, 0, 0.25);
+  color: #fbbf24;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 50px;
+}
+
+/* ── Config Card ─────────────────────────────────────── */
+.config-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 32px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.3);
+}
+
+.config-row {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 580px) {
+  .config-row { flex-direction: column; gap: 24px; }
+  .config-divider { display: none; }
+}
+
+.config-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.config-divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0 4px;
+}
+
+.config-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(226, 226, 240, 0.5);
+}
+
+.label-icon { font-size: 16px; }
+
+.preset-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 7px 16px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(226, 226, 240, 0.7);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pill:hover {
+  background: rgba(108, 99, 255, 0.15);
+  border-color: rgba(108, 99, 255, 0.4);
+  color: #a5b4fc;
+}
+.pill.active {
+  background: rgba(108, 99, 255, 0.25);
+  border-color: #6c63ff;
+  color: #a5b4fc;
+  box-shadow: 0 0 12px rgba(108, 99, 255, 0.3);
+}
+
+.custom-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.custom-input {
+  width: 80px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.custom-input::-webkit-outer-spin-button,
+.custom-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.custom-input:focus {
+  outline: none;
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+}
+
+.input-unit {
+  font-size: 14px;
+  color: rgba(226, 226, 240, 0.4);
+  font-weight: 500;
+}
+
+/* ── Start Button ─────────────────────────────────────── */
+.start-btn {
+  width: 100%;
+  padding: 18px 28px;
+  background: linear-gradient(135deg, #6c63ff 0%, #a855f7 100%);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 32px rgba(108, 99, 255, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+.start-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(108, 99, 255, 0.6);
+}
+.start-btn:hover::before { opacity: 1; }
+.start-btn:active { transform: translateY(-1px); }
+
+.start-btn-icon { font-size: 20px; }
+
+.start-btn-meta {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.65;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+/* ── Science Card ─────────────────────────────────────── */
+.science-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 24px;
+  padding: 32px;
+  backdrop-filter: blur(16px);
+}
+
+.science-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.science-icon { font-size: 28px; }
+
+.science-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.science-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 580px) {
+  .science-grid { grid-template-columns: 1fr; }
+}
+
+.science-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.science-item-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.science-item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(226, 226, 240, 0.9);
+  margin-bottom: 6px;
+}
+
+.science-item p {
+  font-size: 13px;
+  color: rgba(226, 226, 240, 0.45);
+  line-height: 1.6;
+}
